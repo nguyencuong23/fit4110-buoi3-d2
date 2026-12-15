@@ -1,12 +1,12 @@
 # Việc cần xác nhận trước Buổi 4
 
-## T-04 • Phân quyền v1.2.0
+## T-04 • Phân quyền v1.2.1
 
-D4 chỉ đọc chi tiết, D5 chỉ đọc danh sách. Hai bên đều gọi được health. Đã thử chéo, cả hai trả 403 (evidence/local-f676f45b.json). D2 cấp token riêng và chờ xác nhận liên máy.
+D4 chỉ đọc chi tiết, D5 chỉ đọc danh sách. Hai bên đều gọi được health. Đã thử chéo, cả hai trả 403 (evidence/local-b146597f.json). D2 cấp token riêng và chờ xác nhận liên máy.
 
 ## T-01 • Chuyển hợp đồng D2 từ 1.0.0 sang 1.1.0
 
-D2 thông báo D4/D5 trước khi tích hợp. GET /health và hai GET borrowers trước đây không cần token. Gọi lại không có Authorization sẽ nhận 401 (local-10-da949802, evidence/local-f0891be2.json). Từ v1.2.0 gửi Bearer riêng theo nhóm để nhận 200. Thay đổi này gây mất tương thích với collection cũ. Thêm POST cho admin, code và requestId bên cạnh error/message, header X-Request-Id. Chờ consumer xác nhận. Hạn chưa chốt.
+D2 thông báo D4/D5 trước khi tích hợp. GET /health và hai GET borrowers trước đây không cần token. Gọi lại không có Authorization sẽ nhận 401 (local-05-5a5cd988, evidence/local-b146597f.json). Từ v1.2.1 gửi Bearer riêng theo nhóm để nhận 200. Thay đổi này gây mất tương thích với collection cũ. Phản hồi lỗi có code và requestId bên cạnh error/message, header X-Request-Id. Chờ consumer xác nhận. Hạn chưa chốt.
 
 ## T-02 • Kiểm tra liên máy
 

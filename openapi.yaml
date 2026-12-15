@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: AssetDesk • Người mượn
-  version: 1.2.0
+  version: 1.2.1
 paths:
   /health:
     get:
@@ -91,85 +91,6 @@ paths:
                 type: string
         '403':
           description: Forbidden
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-        '500':
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-      security:
-      - HTTPBearer: []
-      parameters:
-      - name: X-Request-Id
-        in: header
-        schema:
-          type: string
-          pattern: ^[a-zA-Z0-9._-]{1,100}$
-        description: Tự sinh nếu thiếu hoặc sai định dạng
-    post:
-      summary: Tạo người mượn (D2)
-      operationId: create_api_v1_borrowers_post
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/BorrowerInput'
-        required: true
-      responses:
-        '201':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Borrower'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-        '403':
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-          headers:
-            X-Request-Id:
-              schema:
-                type: string
-        '409':
-          description: Conflict
           content:
             application/json:
               schema:
@@ -355,36 +276,9 @@ components:
       title: ApiError
     Borrower:
       properties:
-        student_code:
-          type: string
-          minLength: 1
-          title: Student Code
-        full_name:
-          type: string
-          minLength: 1
-          title: Full Name
-        class_name:
-          type: string
-          minLength: 1
-          title: Class Name
-        email:
-          type: string
-          format: email
-          title: Email
         id:
           type: integer
           title: Id
-      additionalProperties: false
-      type: object
-      required:
-      - student_code
-      - full_name
-      - class_name
-      - email
-      - id
-      title: Borrower
-    BorrowerInput:
-      properties:
         student_code:
           type: string
           minLength: 1
@@ -404,11 +298,12 @@ components:
       additionalProperties: false
       type: object
       required:
+      - id
       - student_code
       - full_name
       - class_name
       - email
-      title: BorrowerInput
+      title: Borrower
     BorrowerSummary:
       properties:
         id:

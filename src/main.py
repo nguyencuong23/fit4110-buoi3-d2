@@ -10,7 +10,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import auth, database
 from .middleware import failure, trace
-from .schemas import ApiError, Borrower, BorrowerInput, BorrowerSummary
+from .schemas import ApiError, Borrower, BorrowerSummary
 
 
 @asynccontextmanager
@@ -19,7 +19,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="AssetDesk • Người mượn", version="1.2.0", lifespan=lifespan)
+app = FastAPI(title="AssetDesk • Người mượn", version="1.2.1", lifespan=lifespan)
 app.middleware("http")(trace)
 PATH = "/api/v1/borrowers"
 
@@ -63,17 +63,6 @@ def lookup(id: int) -> BorrowerSummary:
     if not row:
         raise HTTPException(404, ("BORROWER_NOT_FOUND", "Không tìm thấy người mượn"))
     return dict(row)
-
-
-@app.post(PATH, summary="Tạo người mượn (D2)", status_code=201, dependencies=[Depends(auth.allow())], responses=errors(400, 401, 403, 409))
-def create(body: BorrowerInput) -> Borrower:
-    try:
-        with database.connect() as db:
-            cur = db.execute("""INSERT INTO borrowers(student_code,full_name,class_name,email)
-                                VALUES (:student_code,:full_name,:class_name,:email)""", body.model_dump())
-            return Borrower(id=cur.lastrowid, **body.model_dump())
-    except sqlite3.IntegrityError:
-        raise HTTPException(409, ("DUPLICATE_STUDENT_CODE", "Mã sinh viên đã tồn tại"))
 
 
 @app.get("/demo/downstream", dependencies=[Depends(auth.member)], responses=errors(401, 503))

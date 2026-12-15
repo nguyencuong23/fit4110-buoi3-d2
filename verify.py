@@ -21,6 +21,7 @@ def verify(port):
     collection = json.loads(Path("postman/collection.json").read_text(encoding="utf8"))
     with httpx.Client(base_url=base, trust_env=False) as client:
         assert client.get("/openapi.json").json() == yaml.safe_load(Path("openapi.yaml").read_text(encoding="utf8"))
+        assert set(app.openapi()["paths"]["/api/v1/borrowers"]) == {"get"}
         for i, item in enumerate(collection["item"], 1):
             req = item["request"]
             rid = f"local-{i:02}-{uuid4().hex[:8]}"
@@ -29,15 +30,13 @@ def verify(port):
             if req["auth"]["type"] == "bearer":
                 key = req["auth"]["bearer"][0]["value"].strip("{}")
                 headers["Authorization"] = "Bearer " + env.get(key, key)
-            data = json.loads(req["body"]["raw"].replace("{{$guid}}", uuid4().hex)) if "body" in req else None
-            r = client.request(req["method"], path, headers=headers, json=data)
+            assert req["method"] == "GET"
+            r = client.get(path, headers=headers)
             assert r.status_code == int(item["name"][:3]), r.text
             assert r.headers["X-Request-Id"] == rid
             if r.is_error:
                 assert r.json()["requestId"] == rid
                 assert r.json()["code"] == r.json()["error"]
-            if r.status_code == 201:
-                assert client.get(f"/api/v1/borrowers/{r.json()['id']}", headers={"Authorization":"Bearer " + env["TOKEN_D4"]}).json()["full_name"] == data["full_name"]
             if i == 2:
                 assert r.json() == {"id":1, "full_name":"Người mượn mẫu 1"}
             output.append(dict(case=item["name"], method=req["method"], url=str(r.url), status=r.status_code,
