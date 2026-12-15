@@ -1,0 +1,11 @@
+{
+  "name": "D2 - thay IP provider",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://<IP_Radmin_D2>:8000",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

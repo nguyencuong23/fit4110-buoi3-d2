@@ -1,0 +1,293 @@
+[
+  {
+    "case": "200 • Health",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/health",
+    "status": 200,
+    "requestId": "local-01-f676f45b",
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "case": "200 • D4 • Chi tiết",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers/1",
+    "status": 200,
+    "requestId": "local-02-a42ae107",
+    "response": {
+      "id": 1,
+      "full_name": "Người mượn mẫu 1"
+    }
+  },
+  {
+    "case": "200 • D5 • Danh sách",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 200,
+    "requestId": "local-03-f1c79f2b",
+    "response": [
+      {
+        "student_code": "DEMO001",
+        "full_name": "Người mượn mẫu 1",
+        "class_name": "LAB-01",
+        "email": "demo1@example.org",
+        "id": 1
+      },
+      {
+        "student_code": "DEMO002",
+        "full_name": "Người mượn mẫu 2",
+        "class_name": "LAB-01",
+        "email": "demo2@example.org",
+        "id": 2
+      },
+      {
+        "student_code": "DEMO003",
+        "full_name": "Người mượn mẫu 3",
+        "class_name": "LAB-01",
+        "email": "demo3@example.org",
+        "id": 3
+      },
+      {
+        "student_code": "DEMO004",
+        "full_name": "Người mượn mẫu 4",
+        "class_name": "LAB-01",
+        "email": "demo4@example.org",
+        "id": 4
+      },
+      {
+        "student_code": "DEMO005",
+        "full_name": "Người mượn mẫu 5",
+        "class_name": "LAB-01",
+        "email": "demo5@example.org",
+        "id": 5
+      }
+    ]
+  },
+  {
+    "case": "404 • ID không tồn tại",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers/-1",
+    "status": 404,
+    "requestId": "local-04-0fab7016",
+    "response": {
+      "error": "BORROWER_NOT_FOUND",
+      "code": "BORROWER_NOT_FOUND",
+      "message": "Không tìm thấy người mượn",
+      "requestId": "local-04-0fab7016"
+    }
+  },
+  {
+    "case": "201 • Tạo mới",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 201,
+    "requestId": "local-05-8e128c26",
+    "response": {
+      "student_code": "TEST-0266e5d3874340c8b8b23fc09a926462",
+      "full_name": "Người mượn thử",
+      "class_name": "LAB-01",
+      "email": "test@example.org",
+      "id": 6
+    }
+  },
+  {
+    "case": "400 • Thiếu tên",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 400,
+    "requestId": "local-06-e8678cbd",
+    "response": {
+      "error": "INVALID_INPUT",
+      "code": "INVALID_INPUT",
+      "message": "Dữ liệu không hợp lệ tại body.full_name",
+      "requestId": "local-06-e8678cbd"
+    }
+  },
+  {
+    "case": "409 • Trùng mã",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 409,
+    "requestId": "local-07-2c393ede",
+    "response": {
+      "error": "DUPLICATE_STUDENT_CODE",
+      "code": "DUPLICATE_STUDENT_CODE",
+      "message": "Mã sinh viên đã tồn tại",
+      "requestId": "local-07-2c393ede"
+    }
+  },
+  {
+    "case": "401 • Thiếu token",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 401,
+    "requestId": "local-08-c112f9b2",
+    "response": {
+      "error": "UNAUTHORIZED",
+      "code": "UNAUTHORIZED",
+      "message": "Thiếu hoặc sai Bearer token",
+      "requestId": "local-08-c112f9b2"
+    }
+  },
+  {
+    "case": "403 • Thiếu quyền",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 403,
+    "requestId": "local-09-64f135f7",
+    "response": {
+      "error": "FORBIDDEN",
+      "code": "FORBIDDEN",
+      "message": "Nhóm không có quyền thực hiện thao tác này",
+      "requestId": "local-09-64f135f7"
+    }
+  },
+  {
+    "case": "401 • Health thiếu token",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/health",
+    "status": 401,
+    "requestId": "local-10-8993361d",
+    "response": {
+      "error": "UNAUTHORIZED",
+      "code": "UNAUTHORIZED",
+      "message": "Thiếu hoặc sai Bearer token",
+      "requestId": "local-10-8993361d"
+    }
+  },
+  {
+    "case": "401 • Sai token",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 401,
+    "requestId": "local-11-cf9abc96",
+    "response": {
+      "error": "UNAUTHORIZED",
+      "code": "UNAUTHORIZED",
+      "message": "Thiếu hoặc sai Bearer token",
+      "requestId": "local-11-cf9abc96"
+    }
+  },
+  {
+    "case": "200 • D5 • GET /health",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/health",
+    "status": 200,
+    "requestId": "local-12-f803a9a2",
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "case": "403 • D4 • GET /api/v1/borrowers",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 403,
+    "requestId": "local-13-57d95adf",
+    "response": {
+      "error": "FORBIDDEN",
+      "code": "FORBIDDEN",
+      "message": "Nhóm không có quyền thực hiện thao tác này",
+      "requestId": "local-13-57d95adf"
+    }
+  },
+  {
+    "case": "403 • D5 • GET /api/v1/borrowers/1",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers/1",
+    "status": 403,
+    "requestId": "local-14-1adf02ef",
+    "response": {
+      "error": "FORBIDDEN",
+      "code": "FORBIDDEN",
+      "message": "Nhóm không có quyền thực hiện thao tác này",
+      "requestId": "local-14-1adf02ef"
+    }
+  },
+  {
+    "case": "403 • D5 • POST /api/v1/borrowers",
+    "method": "POST",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 403,
+    "requestId": "local-15-81cee36a",
+    "response": {
+      "error": "FORBIDDEN",
+      "code": "FORBIDDEN",
+      "message": "Nhóm không có quyền thực hiện thao tác này",
+      "requestId": "local-15-81cee36a"
+    }
+  },
+  {
+    "case": "200 • D2 • GET /api/v1/borrowers/1",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers/1",
+    "status": 200,
+    "requestId": "local-16-f08d06a2",
+    "response": {
+      "id": 1,
+      "full_name": "Người mượn mẫu 1"
+    }
+  },
+  {
+    "case": "200 • D2 • GET /api/v1/borrowers",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/api/v1/borrowers",
+    "status": 200,
+    "requestId": "local-17-ba6a3c44",
+    "response": [
+      {
+        "student_code": "DEMO001",
+        "full_name": "Người mượn mẫu 1",
+        "class_name": "LAB-01",
+        "email": "demo1@example.org",
+        "id": 1
+      },
+      {
+        "student_code": "DEMO002",
+        "full_name": "Người mượn mẫu 2",
+        "class_name": "LAB-01",
+        "email": "demo2@example.org",
+        "id": 2
+      },
+      {
+        "student_code": "DEMO003",
+        "full_name": "Người mượn mẫu 3",
+        "class_name": "LAB-01",
+        "email": "demo3@example.org",
+        "id": 3
+      },
+      {
+        "student_code": "DEMO004",
+        "full_name": "Người mượn mẫu 4",
+        "class_name": "LAB-01",
+        "email": "demo4@example.org",
+        "id": 4
+      },
+      {
+        "student_code": "DEMO005",
+        "full_name": "Người mượn mẫu 5",
+        "class_name": "LAB-01",
+        "email": "demo5@example.org",
+        "id": 5
+      },
+      {
+        "student_code": "TEST-0266e5d3874340c8b8b23fc09a926462",
+        "full_name": "Người mượn thử",
+        "class_name": "LAB-01",
+        "email": "test@example.org",
+        "id": 6
+      }
+    ]
+  },
+  {
+    "case": "200 • D2 • GET /health",
+    "method": "GET",
+    "url": "http://127.0.0.1:63014/health",
+    "status": 200,
+    "requestId": "local-18-83be27ba",
+    "response": {
+      "status": "ok"
+    }
+  }
+]

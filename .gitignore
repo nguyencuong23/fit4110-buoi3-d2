@@ -1,0 +1,12 @@
+environment.json
+postman/private/
+.env
+*.db*
+*.sqlite*
+__pycache__/
+venv/
+.venv/
+*.docx
+.~lock.*
+*.log
+*.pyc

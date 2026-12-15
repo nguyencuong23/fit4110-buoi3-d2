@@ -1,0 +1,464 @@
+openapi: 3.1.0
+info:
+  title: AssetDesk • Người mượn
+  version: 1.2.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                  const: ok
+                type: object
+                title: Response Health Health Get
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: X-Request-Id
+        in: header
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{1,100}$
+        description: Tự sinh nếu thiếu hoặc sai định dạng
+  /api/v1/borrowers:
+    get:
+      summary: Danh sách (D5, D2)
+      operationId: borrowers_api_v1_borrowers_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Borrower'
+                type: array
+                title: Response Borrowers Api V1 Borrowers Get
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: X-Request-Id
+        in: header
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{1,100}$
+        description: Tự sinh nếu thiếu hoặc sai định dạng
+    post:
+      summary: Tạo người mượn (D2)
+      operationId: create_api_v1_borrowers_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BorrowerInput'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Borrower'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: X-Request-Id
+        in: header
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{1,100}$
+        description: Tự sinh nếu thiếu hoặc sai định dạng
+  /api/v1/borrowers/{id}:
+    get:
+      summary: Chi tiết (D4, D2)
+      operationId: lookup_api_v1_borrowers__id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Id
+      - name: X-Request-Id
+        in: header
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{1,100}$
+        description: Tự sinh nếu thiếu hoặc sai định dạng
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BorrowerSummary'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Bad Request
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Forbidden
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Internal Server Error
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+  /demo/downstream:
+    get:
+      summary: Downstream
+      operationId: downstream_demo_downstream_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: X-Request-Id
+        in: header
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{1,100}$
+        description: Tự sinh nếu thiếu hoặc sai định dạng
+components:
+  schemas:
+    ApiError:
+      properties:
+        error:
+          type: string
+          title: Error
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        requestId:
+          type: string
+          title: Requestid
+      type: object
+      required:
+      - error
+      - code
+      - message
+      - requestId
+      title: ApiError
+    Borrower:
+      properties:
+        student_code:
+          type: string
+          minLength: 1
+          title: Student Code
+        full_name:
+          type: string
+          minLength: 1
+          title: Full Name
+        class_name:
+          type: string
+          minLength: 1
+          title: Class Name
+        email:
+          type: string
+          format: email
+          title: Email
+        id:
+          type: integer
+          title: Id
+      additionalProperties: false
+      type: object
+      required:
+      - student_code
+      - full_name
+      - class_name
+      - email
+      - id
+      title: Borrower
+    BorrowerInput:
+      properties:
+        student_code:
+          type: string
+          minLength: 1
+          title: Student Code
+        full_name:
+          type: string
+          minLength: 1
+          title: Full Name
+        class_name:
+          type: string
+          minLength: 1
+          title: Class Name
+        email:
+          type: string
+          format: email
+          title: Email
+      additionalProperties: false
+      type: object
+      required:
+      - student_code
+      - full_name
+      - class_name
+      - email
+      title: BorrowerInput
+    BorrowerSummary:
+      properties:
+        id:
+          type: integer
+          title: Id
+        full_name:
+          type: string
+          title: Full Name
+      type: object
+      required:
+      - id
+      - full_name
+      title: BorrowerSummary
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      description: 'D4: chi tiết. D5: danh sách. D2: toàn quyền.'
+      scheme: bearer
